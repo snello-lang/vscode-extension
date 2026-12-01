@@ -46,6 +46,13 @@
     }
   },
   "contributes": {
+    "configurationDefaults": {
+      "[snello]": {
+        "editor.defaultFormatter": "snello-lang.snello",
+        "editor.formatOnSave": true,
+        "editor.insertSpaces": false
+      }
+    },
     "languages": [
       {
         "id": "snello",
