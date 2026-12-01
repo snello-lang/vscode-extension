@@ -24,6 +24,7 @@
 | **Tests** | The Testing view lists every package's tests, benchmarks and examples, as the language server finds them, and a run button sits beside each one. Run a test, a file, a package or everything; a subtest shows under its test as it runs. A failed check is shown at its line, and when it compared two values, as `expect.Equal` does, as a diff of what it got and what it wanted. A continuous run runs a package's tests again each time one of its files is saved. |
 | **Run** | **Run** and **Debug** above every `func main`, **Snello: Run Program**, and the Run button of the editor's title bar run the program in the integrated terminal, where it reads your input and <kbd>Ctrl</kbd>+<kbd>C</kbd> stops it. A `snello` launch configuration sets its arguments, environment, directory and backend for <kbd>F5</kbd> and **Run Without Debugging**. |
 | **Debug** | Breakpoints in `.snello` files, stepping, the call stack and the variables, which show as the program writes them, for a program or for one test through the Testing view's Debug button. Each session builds the program for the debugger, so Restart runs the code as it now is. The extension starts `lldb-dap` on macOS and gdb 14 or later on Linux, both tested; on Windows it starts `lldb-dap` from LLVM, which is not tested yet, and `snello debug`, which runs `cdb`, is the tested way to debug there. |
+| **Formatting** | **Format Document** and every save lay the file out as `snello fmt` does, through the language server: tabs, operators spaced by their precedence, fields and comments in columns, and the imports grouped as standard, the module's own and required. Only the lines that change are edited, and a file that does not parse is left as it is. Snello's formatter is the default for Snello files, so VS Code never asks which to use. It needs a `snello` with `fmt`; an older one formats nothing. |
 | **Completion** | After a dot, the members of what is before it; on a name, every name visible there; in an import, the packages. |
 | **Syntax highlighting** | Keywords, declarations and calls; the predeclared types, traits and functions; numbers in every base; strings with their escapes and `fmt` verbs; raw strings and characters. |
 | **File icons** | `.snello` files, `snello.mod` and `snello.lock` show Snello's icons in the Explorer and on the editor's tabs, under any file icon theme that has no icon of its own for them, such as the default, Seti. A theme with its own icon for them shows that one, and Minimal and None show no file icons. |
@@ -80,6 +81,8 @@ A launch configuration of type `snello` runs or debugs a program, or with `"mode
 }
 ```
 
+Snello files are formatted on save by Snello's formatter and indented with tabs, as the formatter lays them out: the extension sets `editor.formatOnSave`, `editor.defaultFormatter` and `editor.insertSpaces` for `[snello]`, which your own settings for `[snello]` override.
+
 Programs and tests run only in a trusted workspace; in Restricted Mode the extension highlights and checks as before, and runs nothing.
 
 ## Development
@@ -90,7 +93,7 @@ The extension needs VS Code 1.91 or later. Run `npm ci` once, then open this fol
 
 | Path | What it holds |
 |---|---|
-| `package.json` | The `snello` language and the `.snello` extension, the `snello.mod` and `snello.lock` languages and their file names, the grammar each uses, the settings, the `snello` debug type and its launch configuration, the command, what Restricted Mode allows, and the one dependency, `vscode-languageclient` |
+| `package.json` | The `snello` language and the `.snello` extension, its defaults, Snello's formatter on save and tabs, the `snello.mod` and `snello.lock` languages and their file names, the grammar each uses, the settings, the `snello` debug type and its launch configuration, the command, what Restricted Mode allows, and the one dependency, `vscode-languageclient` |
 | `extension.js` | Starts the parts below |
 | `client.js` | The client: it starts `snello lsp` the first time a Snello file opens in a window, starts it again when `snello.serverPath` changes, and stops it when the window closes; every language feature is the server's, and it asks the server for the runnables, `snello/runnables` |
 | `command.js` | Where the `snello` command is, and the backend flag a run is given |
@@ -114,10 +117,6 @@ The extension needs VS Code 1.91 or later. Run `npm ci` once, then open this fol
 | `images/snello-file.svg`, `images/snello-mod.svg` | The icons of `.snello` files, and of `snello.mod` and `snello.lock` |
 
 To see the scopes the grammar gives any token, run **Developer: Inspect Editor Tokens and Scopes** from the Command Palette.
-
-## Roadmap
-
-- Formatting, on save and on demand, through the server
 
 ## License
 
