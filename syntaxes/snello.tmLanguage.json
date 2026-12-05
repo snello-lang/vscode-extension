@@ -10,6 +10,7 @@
     { "include": "#declarations" },
     { "include": "#keywords" },
     { "include": "#predeclared" },
+    { "include": "#attributes" },
     { "include": "#calls" },
     { "include": "#operators" },
     { "include": "#punctuation" }
@@ -167,23 +168,33 @@
           "match": "(?<!\\.)\\b(true|false)\\b"
         },
         {
+          "comment": "The variants of Option and Result, and Ordering's, which Cmp returns",
           "name": "constant.language.snello",
-          "match": "(?<!\\.)\\b(None|Some|Ok|Err)\\b"
+          "match": "(?<!\\.)\\b(None|Some|Ok|Err|Less|Equal|Greater)\\b"
         },
         {
+          "comment": "local, a field of a library type that stays in its task, is left out: only the standard library writes it, and it is a common name of a variable",
           "name": "support.type.builtin.snello",
-          "match": "(?<!\\.)\\b(bool|string|error|i8|i16|i32|i64|int|u8|u16|u32|u64|uint|f32|f64|byte|rune|Ordering|Result)\\b"
+          "match": "(?<!\\.)\\b(bool|string|i8|i16|i32|i64|int|u8|u16|u32|u64|uint|f32|f64|byte|rune|any|Ordering|Result)\\b"
         },
         {
           "comment": "The standard traits; followed by ( the name is a function of the program's own, such as a func Copy",
           "name": "support.type.trait.snello",
-          "match": "(?<!\\.)\\b(Copy|Clone|Eq|Ord|Hash|Drop|Error|Add|Sub|Mul|Div|Rem|Neg)\\b(?!\\s*\\()"
+          "match": "(?<!\\.)\\b(Copy|Clone|Eq|Ord|Hash|Drop|Error|Add|Sub|Mul|Div|Rem|Neg|Send|Word|Reflect|Attribute|FieldAttribute|VariantAttribute|TypeAttribute)\\b(?!\\s*\\()"
         },
         {
           "name": "support.function.builtin.snello",
-          "match": "(?<!\\.)\\b(len|cap|make|take|panic|print)\\b(?=\\s*\\()"
+          "match": "(?<!\\.)\\b(len|cap|make|take|panic|print|min|max|close|replace|fields|variants|attr|refuse)\\b(?=\\s*\\()"
         }
       ]
+    },
+    "attributes": {
+      "comment": "An attribute on a field, a variant or a type: @ and its name, plain or after its package, @cli.Help; its arguments are ordinary expressions",
+      "match": "(@)([A-Za-z_]\\w*(?:\\.[A-Za-z_]\\w*)?)",
+      "captures": {
+        "1": { "name": "punctuation.definition.annotation.snello" },
+        "2": { "name": "storage.type.annotation.snello" }
+      }
     },
     "calls": {
       "patterns": [
