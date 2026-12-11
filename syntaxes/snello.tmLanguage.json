@@ -152,7 +152,7 @@
         },
         {
           "name": "storage.modifier.snello",
-          "match": "\\b(ref|mut)\\b"
+          "match": "\\b(ref|mut|keep)\\b"
         },
         {
           "name": "variable.language.snello",
