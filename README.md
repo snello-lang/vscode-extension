@@ -27,6 +27,7 @@
 | **Formatting** | **Format Document** and every save lay the file out as `snello fmt` does, through the language server: tabs, operators spaced by their precedence, fields and comments in columns, and the imports grouped as standard, the module's own and required. Only the lines that change are edited, and a file that does not parse is left as it is. Snello's formatter is the default for Snello files, so VS Code never asks which to use. It needs a `snello` with `fmt`; an older one formats nothing. |
 | **Completion** | After a dot, the members of what is before it; on a name, every name visible there; in an import, the packages. |
 | **Syntax highlighting** | Keywords, declarations and calls; the predeclared types, traits, functions and constants, `Ordering`'s `Less`, `Equal` and `Greater` among them; attributes such as `@cli.Help`; numbers in every base; strings with their escapes and `fmt` verbs; raw strings and characters. |
+| **Colours from the checker** | Once the language server answers, each name is coloured for what the checker resolved it to, a struct, a trait, a function, a field, a parameter and the rest, with constants read-only and the language's own names, `int`, `len`, `true` or `xs.Push`, as its library's; keywords that direct control, `if`, `for`, `match`, `return`, apart from the rest; and attributes. A name the language adds is coloured with no update to the extension. While a file does not parse it keeps the colours it had. A theme without rules for these colours shows them with the grammar's, and every keyword but those of control flow in the colour of `func` and `struct`. It needs a `snello` with semantic tokens; with an older one, or none, the grammar colours everything as before. |
 | **File icons** | `.snello` files, `snello.mod` and `snello.lock` show Snello's icons in the Explorer and on the editor's tabs, under any file icon theme that has no icon of its own for them, such as the default, Seti. A theme with its own icon for them shows that one, and Minimal and None show no file icons. |
 | **Comments** | Toggle line comments with <kbd>Cmd</kbd>+<kbd>/</kbd> and block comments with <kbd>Shift</kbd>+<kbd>Option</kbd>+<kbd>A</kbd> (<kbd>Ctrl</kbd> and <kbd>Alt</kbd> elsewhere). |
 | **Brackets** | Matching, auto-closing pairs and surrounding a selection with brackets or quotes. |
@@ -93,7 +94,7 @@ The extension needs VS Code 1.91 or later. Run `npm ci` once, then open this fol
 
 | Path | What it holds |
 |---|---|
-| `package.json` | The `snello` language and the `.snello` extension, its defaults, Snello's formatter on save and tabs, the `snello.mod` and `snello.lock` languages and their file names, the grammar each uses, the settings, the `snello` debug type and its launch configuration, the command, what Restricted Mode allows, and the one dependency, `vscode-languageclient` |
+| `package.json` | The `snello` language and the `.snello` extension, its defaults, Snello's formatter on save and tabs, the `snello.mod` and `snello.lock` languages and their file names, the grammar each uses, the settings, the `snello` debug type and its launch configuration, the command, what Restricted Mode allows, the server's colours mapped to the grammar's scopes and its two modifiers, and the one dependency, `vscode-languageclient` |
 | `extension.js` | Starts the parts below |
 | `client.js` | The client: it starts `snello lsp` the first time a Snello file opens in a window, starts it again when `snello.serverPath` changes, and stops it when the window closes; every language feature is the server's, and it asks the server for the runnables, `snello/runnables` |
 | `command.js` | Where the `snello` command is, and the backend flag a run is given |
@@ -108,7 +109,7 @@ The extension needs VS Code 1.91 or later. Run `npm ci` once, then open this fol
 | `trust.js` | Nothing runs in Restricted Mode |
 | `release/release.js` | What a release is: the version, the tag it must have, whether it is a pre-release, and its notes from `CHANGELOG.md` |
 | `CHANGELOG.md` | Each release's notes, its heading saying whether it is a pre-release |
-| `test/` | The tests of `events.js`, `tree.js`, `processes.js`, `launch.js`, `dap.js` and `release/release.js`, under Node's own runner: `npm test` |
+| `test/` | The tests of `events.js`, `tree.js`, `processes.js`, `launch.js`, `dap.js`, `release/release.js` and the manifest's colours, under Node's own runner: `npm test` |
 | `language-configuration.json` | Comments, brackets, auto-closing pairs and indentation |
 | `language-configuration.mod.json` | The line comment of `snello.mod` |
 | `syntaxes/snello.tmLanguage.json` | The TextMate grammar behind the highlighting |
@@ -116,7 +117,7 @@ The extension needs VS Code 1.91 or later. Run `npm ci` once, then open this fol
 | `syntaxes/snello.lock.tmLanguage.json` | The grammar of `snello.lock` |
 | `images/snello-file.svg`, `images/snello-mod.svg` | The icons of `.snello` files, and of `snello.mod` and `snello.lock` |
 
-To see the scopes the grammar gives any token, run **Developer: Inspect Editor Tokens and Scopes** from the Command Palette.
+To see the scopes the grammar gives any token, and the server's semantic token on a name, run **Developer: Inspect Editor Tokens and Scopes** from the Command Palette.
 
 ## License
 

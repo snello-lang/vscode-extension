@@ -50,7 +50,8 @@
       "[snello]": {
         "editor.defaultFormatter": "snello-lang.snello",
         "editor.formatOnSave": true,
-        "editor.insertSpaces": false
+        "editor.insertSpaces": false,
+        "editor.semanticHighlighting.enabled": true
       }
     },
     "languages": [
@@ -112,6 +113,53 @@
         "language": "snello.lock",
         "scopeName": "source.snello.lock",
         "path": "./syntaxes/snello.lock.tmLanguage.json"
+      }
+    ],
+    "semanticTokenModifiers": [
+      {
+        "id": "mutable",
+        "description": "A variable or parameter that holds a mut borrow"
+      },
+      {
+        "id": "controlFlow",
+        "description": "A keyword that directs control: if, for, match, return and the like"
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "snello",
+        "scopes": {
+          "keyword": [
+            "storage.type.snello"
+          ],
+          "keyword.controlFlow": [
+            "keyword.control.snello"
+          ],
+          "type.defaultLibrary": [
+            "support.type.builtin.snello"
+          ],
+          "struct.defaultLibrary": [
+            "support.type.builtin.snello"
+          ],
+          "enum.defaultLibrary": [
+            "support.type.builtin.snello"
+          ],
+          "interface.defaultLibrary": [
+            "support.type.trait.snello"
+          ],
+          "function.defaultLibrary": [
+            "support.function.builtin.snello"
+          ],
+          "variable.readonly.defaultLibrary": [
+            "constant.language.snello"
+          ],
+          "enumMember.defaultLibrary": [
+            "constant.language.snello"
+          ],
+          "decorator": [
+            "storage.type.annotation.snello"
+          ]
+        }
       }
     ],
     "configuration": {
