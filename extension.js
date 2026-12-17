@@ -3,11 +3,12 @@
 // license that can be found in the LICENSE file.
 
 // The extension: a client of Snello's language server, which every
-// language feature is (client.js), the workspace's tests in the Testing
+// language feature is (client.js), the counts it writes over
+// declarations (lens.js), the workspace's tests in the Testing
 // view (tests.js), running a program (run.js) and debugging one, or a
 // package's tests (debug.js). Each starts the snello command command.js
-// finds; what each decides with no editor in it is in events.js,
-// tree.js, launch.js and dap.js, which npm test tests.
+// finds; what each decides with no editor in it is in counts.js,
+// events.js, tree.js, launch.js and dap.js, which npm test tests.
 
 "use strict";
 

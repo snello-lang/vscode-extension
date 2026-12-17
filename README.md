@@ -20,6 +20,8 @@
 | **Hover** | On a name, its declaration as the checker types it, with its doc comment; on an expression, its type. |
 | **Go to definition** | From a name to its declaration, in the module, a module it requires or the standard library. |
 | **Find references and rename** | Every use of a name across the module, and a rename of all of them at once, refused when the program would no longer compile or would mean something else. |
+| **Counts over declarations** | Over each function, type, trait and method, and each constant and variable of a package, how many names refer to it, `4 references`, and over a trait and its methods how many implement them, `2 implementations`; a click opens the list beside the code. The counts follow what you type in the file, and those of other packages follow when you save. They need a `snello` later than 0.1.0-rc.0; an older one shows none. |
+| **Go to implementations** | From a trait to the types that implement it, and from its method to theirs. It needs a `snello` later than 0.1.0-rc.0. |
 | **Outline and symbols** | A file's declarations as a tree, and every declaration of the module found by a few of its letters. |
 | **Tests** | The Testing view lists every package's tests, benchmarks and examples, as the language server finds them, and a run button sits beside each one. Run a test, a file, a package or everything; a subtest shows under its test as it runs. A failed check is shown at its line, and when it compared two values, as `expect.Equal` does, as a diff of what it got and what it wanted. A continuous run runs a package's tests again each time one of its files is saved. |
 | **Run** | **Run** and **Debug** above every `func main`, **Snello: Run Program**, and the Run button of the editor's title bar run the program in the integrated terminal, where it reads your input and <kbd>Ctrl</kbd>+<kbd>C</kbd> stops it. A `snello` launch configuration sets its arguments, environment, directory and backend for <kbd>F5</kbd> and **Run Without Debugging**. |
@@ -68,6 +70,8 @@ Each release lists `SHA256SUMS` beside it, and `gh attestation verify snello.vsi
 | `snello.serverPath` | The absolute path of the `snello` command the server runs as, `snello lsp`, and that runs, tests and builds; empty, the first `snello` on the `PATH` |
 | `snello.backend` | The backend programs and tests are built through, `llvm` or `c`; empty, the command's default |
 | `snello.debugAdapterPath` | The debug adapter a program is debugged through, `lldb-dap` or `gdb`; empty, `lldb-dap` on macOS and Windows, found through `xcrun` or the `PATH`, and `gdb` on Linux |
+| `snello.codeLens.references` | Whether each declaration shows how many names refer to it; on |
+| `snello.codeLens.implementations` | Whether each trait and its methods show how many implement them; on |
 
 A launch configuration of type `snello` runs or debugs a program, or with `"mode": "test"` debugs the tests `-run` picks:
 
@@ -98,6 +102,8 @@ The extension needs VS Code 1.91 or later. Run `npm ci` once, then open this fol
 | `extension.js` | Starts the parts below |
 | `client.js` | The client: it starts `snello lsp` the first time a Snello file opens in a window, starts it again when `snello.serverPath` changes, and stops it when the window closes; every language feature is the server's, and it asks the server for the runnables, `snello/runnables` |
 | `command.js` | Where the `snello` command is, and the backend flag a run is given |
+| `lens.js` | The counts over declarations: which the settings show, and the list a click opens |
+| `counts.js` | What each count is: its setting, its command and the request that lists what it counted |
 | `tests.js` | The Testing view: the tree from the runnables, a run as `snello test -json`, the Debug and continuous profiles |
 | `events.js` | The events of `snello test -json` read as a run goes, with no editor in it, so `npm test` tests it |
 | `run.js` | The Run and Debug lenses, the `snello` launch configuration, and a program run in the integrated terminal |
