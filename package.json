@@ -186,6 +186,16 @@
           ],
           "default": "",
           "markdownDescription": "The backend programs and tests are built through, `llvm` or `c`; empty, the `snello` command's default. A launch configuration's `backend` overrides it."
+        },
+        "snello.codeLens.references": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show over each function, type, trait, method, constant and variable how many names refer to it, `4 references`, which opens the list. `#editor.codeLens#` turns every such line off."
+        },
+        "snello.codeLens.implementations": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show over each trait, and each of its methods, how many types or methods implement it, `2 implementations`, which opens the list."
         }
       }
     },

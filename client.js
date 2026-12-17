@@ -14,6 +14,7 @@
 const vscode = require("vscode");
 const { LanguageClient } = require("vscode-languageclient/node");
 const command = require("./command");
+const lens = require("./lens");
 
 const serverArgs = ["lsp"];
 const clientName = "Snello";
@@ -50,6 +51,7 @@ function activate(context) {
 		}),
 	);
 
+	lens.activate(context, () => client);
 	return enqueue(start);
 }
 
@@ -78,8 +80,10 @@ async function start() {
 	const clientOptions = {
 		documentSelector: [{ scheme: "file", language: command.languageId }],
 		outputChannel: output,
+		middleware: lens.middleware,
 	};
 	const created = new LanguageClient(command.languageId, clientName, serverOptions, clientOptions);
+	created.registerFeature(lens.feature);
 	await created.start(); // a failure is the client's to report, with the server's own words in its output
 	client = created;
 	reportedFor = undefined; // a command lost again is reported again
