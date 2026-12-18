@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-rc.1
+
+- **Formatting**: **Format Document** and every save lay a file out as `snello fmt` does, through the language server; only the lines that change are edited, and a file that does not parse is left as it is.
+- **Colors from the language server**: names are colored by what they are, from the server's semantic tokens, and `keep` and the predeclared names added to the language are colored as the language's own.
+- **Counts over declarations**: over each function, type, trait and method, and each constant and variable of a package, how many names refer to it, and over a trait and its methods how many implement them; a click opens the list beside the code. They need Snello 0.1.0-rc.1 or later.
+- **Go to implementations**: from a trait to the types that implement it, and from its method to theirs. It needs Snello 0.1.0-rc.1 or later.
+- **One line installs the extension**: `release/install.sh` on Linux and macOS and `release/install.ps1` on Windows download `snello.vsix` from the newest release, refuse a file its `SHA256SUMS` does not vouch for, check its provenance when the GitHub CLI is signed in, and install it with VS Code's command.
+
 ## 0.1.0-alpha.2
 
 - **File icons**: `.snello` files, `snello.mod` and `snello.lock` show Snello's icons in the Explorer and on the editor's tabs, under any file icon theme that has no icon of its own for them, such as the default, Seti; a theme with its own icon for them shows that one, and Minimal and None show none.

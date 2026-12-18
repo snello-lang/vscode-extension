@@ -44,13 +44,25 @@ code --install-extension bin/snello.vsix
 The maintainers decide what is released and when; nothing is released by a push, a pull request or a schedule. A release is prepared in a pull request, which raises `version` in `package.json` and writes the version's section in `CHANGELOG.md`, and is cut by the tag a maintainer pushes on its merge, `v` and the version:
 
 ```sh
-git tag v0.1.0-alpha.2
-git push origin v0.1.0-alpha.2
+git tag v0.1.0-rc.1
+git push origin v0.1.0-rc.1
 ```
 
-`.github/workflows/release.yml` then checks that the tag names `package.json`'s version, runs the checks and the tests, packages the extension, and publishes a GitHub release with the extension as `snello.vsix`, a name the same in every release, its `SHA256SUMS`, its build provenance, and the version's section of `CHANGELOG.md` as its notes. Run by hand from the Actions page, the workflow is a dry run: it builds and checks as a tag does, and publishes nothing.
+`.github/workflows/release.yml` then checks that the tag names `package.json`'s version, runs the checks and the tests, packages the extension, and publishes a GitHub release with the extension as `snello.vsix`, a name the same in every release, its `SHA256SUMS`, its build provenance, and the version's section of `CHANGELOG.md` as its notes. Last, it runs `release/install.sh` and `release/install.ps1` on Linux, macOS and Windows, each into a VS Code installed on the runner, and checks that the editor then has the tagged version. Run by hand from the Actions page, the workflow is a dry run: it builds and checks as a tag does, publishes nothing, and runs the install scripts against the newest release there is.
 
-A version is written as Snello's are. While the extension is built alongside an alpha of Snello, it carries a pre-release suffix of its own, `0.1.0-alpha.1`, `0.1.0-alpha.2`, and each is published as a pre-release; from `0.1.0`, which comes with Snello's 0.1.0, it carries none, and is a release. Each release has its section in `CHANGELOG.md`, `## 0.1.0-alpha.2` and what it changes, which is the release's notes and the extension's Changelog tab; the workflow refuses a version whose section is missing or empty, and CI runs the same check on every pull request.
+A change to an install script is tried by hand before its pull request, against the newest release, into an extensions directory of its own so that the editor's own extensions stay as they are:
+
+```sh
+try=$(mktemp -d)
+printf '#!/bin/sh\nexec code --extensions-dir "%s/extensions" "$@"\n' "$try" > "$try/editor" && chmod +x "$try/editor"
+SNELLO_EDITOR="$try/editor" sh release/install.sh
+code --extensions-dir "$try/extensions" --list-extensions --show-versions
+rm -rf "$try"
+```
+
+CI parses both scripts and runs ShellCheck on `install.sh` on every pull request.
+
+A version is written as Snello's are. While the extension is built alongside a pre-release of Snello, it carries a pre-release suffix of its own, `0.1.0-alpha.2`, `0.1.0-rc.1`, and each is published as a pre-release; from `0.1.0`, which comes with Snello's 0.1.0, it carries none, and is a release. Each release has its section in `CHANGELOG.md`, `## 0.1.0-rc.1` and what it changes, which is the release's notes and the extension's Changelog tab; the workflow refuses a version whose section is missing or empty, and CI runs the same check on every pull request.
 
 `package.json`'s `snello.minimum` names the oldest Snello the release works with, which the README says too. While that Snello is a pre-release, the extension's release must be one: the workflow refuses a version without a suffix. That Snello must be released before the extension's tag is pushed, which the workflow checks too. Raise `snello.minimum` when a release needs a newer Snello, and the README's line with it. The Marketplace takes no version with a suffix, so once it is published to, it gets the releases from 0.1.0 on.
 

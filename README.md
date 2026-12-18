@@ -20,8 +20,8 @@
 | **Hover** | On a name, its declaration as the checker types it, with its doc comment; on an expression, its type. |
 | **Go to definition** | From a name to its declaration, in the module, a module it requires or the standard library. |
 | **Find references and rename** | Every use of a name across the module, and a rename of all of them at once, refused when the program would no longer compile or would mean something else. |
-| **Counts over declarations** | Over each function, type, trait and method, and each constant and variable of a package, how many names refer to it, `4 references`, and over a trait and its methods how many implement them, `2 implementations`; a click opens the list beside the code. The counts follow what you type in the file, and those of other packages follow when you save. They need a `snello` later than 0.1.0-rc.0; an older one shows none. |
-| **Go to implementations** | From a trait to the types that implement it, and from its method to theirs. It needs a `snello` later than 0.1.0-rc.0. |
+| **Counts over declarations** | Over each function, type, trait and method, and each constant and variable of a package, how many names refer to it, `4 references`, and over a trait and its methods how many implement them, `2 implementations`; a click opens the list beside the code. The counts follow what you type in the file, and those of other packages follow when you save. They need Snello 0.1.0-rc.1 or later; an older one shows none. |
+| **Go to implementations** | From a trait to the types that implement it, and from its method to theirs. It needs Snello 0.1.0-rc.1 or later. |
 | **Outline and symbols** | A file's declarations as a tree, and every declaration of the module found by a few of its letters. |
 | **Tests** | The Testing view lists every package's tests, benchmarks and examples, as the language server finds them, and a run button sits beside each one. Run a test, a file, a package or everything; a subtest shows under its test as it runs. A failed check is shown at its line, and when it compared two values, as `expect.Equal` does, as a diff of what it got and what it wanted. A continuous run runs a package's tests again each time one of its files is saved. |
 | **Run** | **Run** and **Debug** above every `func main`, **Snello: Run Program**, and the Run button of the editor's title bar run the program in the integrated terminal, where it reads your input and <kbd>Ctrl</kbd>+<kbd>C</kbd> stops it. A `snello` launch configuration sets its arguments, environment, directory and backend for <kbd>F5</kbd> and **Run Without Debugging**. |
@@ -55,13 +55,27 @@ func area(s Shape) f64 {
 
 The extension starts Snello's language server, which is part of the `snello` command, so it needs Snello installed: the [Snello README](https://github.com/snello-lang/snello#quick-start) has the one-line install. The extension finds `snello` on the `PATH`; if it is elsewhere, set **Snello: Server Path** (`snello.serverPath`) to the command's absolute path, and the server starts again with it. **Snello: Restart Language Server** starts it again at any time, after a new `snello` is installed for instance. Without `snello`, the extension says so once and highlights as before. In Restricted Mode, the folder's own settings cannot choose the command; the server, which only reads files, runs as anywhere else.
 
-The extension needs Snello 0.1.0-alpha.2 or later for its tests, runs and debugging; an older `snello` still checks as you type. It is not on the Marketplace yet: download `snello.vsix` from the newest release on the [Releases page](https://github.com/snello-lang/vscode-extension/releases), and install it from the Command Palette with **Extensions: Install from VSIX…**, or from a terminal:
+The extension needs Snello 0.1.0-alpha.2 or later for its tests, runs and debugging; an older `snello` still checks as you type. It is not on the Marketplace yet. On Linux and macOS, one line installs it into VS Code:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/snello-lang/vscode-extension/main/release/install.sh | sh
+```
+
+On Windows, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/snello-lang/vscode-extension/main/release/install.ps1 | iex
+```
+
+The script downloads `snello.vsix` from the newest release, refuses a file its `SHA256SUMS` does not vouch for, checks its provenance when the GitHub CLI is installed and signed in, and installs it with VS Code's command, `code`, found on the path or in VS Code's installation. Run again, it upgrades. `SNELLO_EXTENSION_VERSION` names a version to install, such as `0.1.0-alpha.2`, and `SNELLO_EDITOR` another editor's command, such as `code-insiders`, `cursor` or `codium`. It says when `snello` is not on the path, with the line that installs it.
+
+To install by hand instead, download `snello.vsix` from the newest release on the [Releases page](https://github.com/snello-lang/vscode-extension/releases), and install it from the Command Palette with **Extensions: Install from VSIX…**, or from a terminal:
 
 ```sh
 code --install-extension snello.vsix
 ```
 
-Each release lists `SHA256SUMS` beside it, and `gh attestation verify snello.vsix --repo snello-lang/vscode-extension` checks that the file is the one this repository's release workflow built. The releases are pre-releases while Snello is in alpha. To build the extension from this repository instead, [CONTRIBUTING.md](CONTRIBUTING.md) says how.
+Each release lists `SHA256SUMS` beside it, and `gh attestation verify snello.vsix --repo snello-lang/vscode-extension` checks that the file is the one this repository's release workflow built. The releases are pre-releases while Snello is one. To build the extension from this repository instead, [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 
 ## Settings
 
