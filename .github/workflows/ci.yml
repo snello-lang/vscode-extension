@@ -41,6 +41,12 @@ jobs:
         run: for f in *.js release/*.js test/*.js; do node --check "$f"; done
       - name: Test
         run: npm test
+      - name: The install scripts parse and pass ShellCheck
+        shell: bash
+        run: |
+          sh -n release/install.sh
+          shellcheck release/install.sh
+          pwsh -NoProfile -Command '$errors = $null; [void][System.Management.Automation.Language.Parser]::ParseFile("release/install.ps1", [ref]$null, [ref]$errors); if ($errors) { $errors | ForEach-Object { $_.ToString() }; exit 1 }'
       - name: The release this version would be
         run: node release/release.js check # a release's pull request shows a missing section or a wrong kind before its merge
       - name: Package
