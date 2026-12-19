@@ -4,7 +4,7 @@ Thank you for helping. This page says how to find work, how to set up, how to te
 
 ## Finding work
 
-The work is planned in the [Snello repository](https://github.com/snello-lang/snello): its pinned [Roadmap](https://github.com/snello-lang/snello/issues/122) lists every open issue in order, and the extension's are in the [Language server milestone](https://github.com/snello-lang/snello/milestones). An issue is one task, the size of one pull request, with its acceptance criteria and its verification steps. Comment on an issue before starting it, so two people do not build the same thing; a bug, or a feature that is not planned, starts as a new issue there.
+The work is planned in the [Snello repository](https://github.com/snello-lang/snello): each release's roadmap there, a pinned issue named *Roadmap to X.Y.Z*, lists that release's issues in order, and the extension's are in the [Language server milestone](https://github.com/snello-lang/snello/milestones). An issue is one task, the size of one pull request, with its acceptance criteria and its verification steps. Comment on an issue before starting it, so two people do not build the same thing; a bug, or a feature that is not planned, starts as a new issue there.
 
 ## Setting up
 
