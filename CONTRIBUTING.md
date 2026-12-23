@@ -8,7 +8,7 @@ The work is planned in the [Snello repository](https://github.com/snello-lang/sn
 
 ## Setting up
 
-You need Node 22 or later, VS Code 1.91 or later, and Snello installed, since every feature runs the `snello` command: its [README](https://github.com/snello-lang/snello#quick-start) has the install.
+You need Node 22 or later, VS Code 1.91 or later, and Snello installed, since every feature runs the `snello` command: its [README](https://github.com/snello-lang/snello#install) has the install.
 
 ```sh
 git clone https://github.com/snello-lang/vscode-extension.git
@@ -44,8 +44,8 @@ code --install-extension bin/snello.vsix
 The maintainers decide what is released and when; nothing is released by a push, a pull request or a schedule. A release is prepared in a pull request, which raises `version` in `package.json` and writes the version's section in `CHANGELOG.md`, and is cut by the tag a maintainer pushes on its merge, `v` and the version:
 
 ```sh
-git tag v0.1.0-rc.1
-git push origin v0.1.0-rc.1
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
 `.github/workflows/release.yml` then checks that the tag names `package.json`'s version, runs the checks and the tests, packages the extension, and publishes a GitHub release with the extension as `snello.vsix`, a name the same in every release, its `SHA256SUMS`, its build provenance, and the version's section of `CHANGELOG.md` as its notes. Last, it runs `release/install.sh` and `release/install.ps1` on Linux, macOS and Windows, each into a VS Code installed on the runner, and checks that the editor then has the tagged version. Run by hand from the Actions page, the workflow is a dry run: it builds and checks as a tag does, publishes nothing, and runs the install scripts against the newest release there is.

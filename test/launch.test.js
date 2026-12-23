@@ -20,13 +20,13 @@ test("a relative program and directory are the folder's", () => {
 });
 
 test("a program runs by snello run, its arguments after it; tests by snello test, flags before", () => {
-	assert.deepEqual(launch.runArgs({ program: "/w/p", args: ["-v", "x"] }, ["-backend", "c"]), ["run", "-backend", "c", "/w/p", "-v", "x"]);
-	assert.deepEqual(launch.runArgs({ program: "/w/p", mode: "test", args: ["-run", "^TestA$"] }, []), ["test", "-run", "^TestA$", "/w/p"]);
+	assert.deepEqual(launch.runArgs({ program: "/w/p", args: ["-v", "x"] }), ["run", "/w/p", "-v", "x"]);
+	assert.deepEqual(launch.runArgs({ program: "/w/p", mode: "test", args: ["-run", "^TestA$"] }), ["test", "-run", "^TestA$", "/w/p"]);
 });
 
 test("a build for the debugger, and the binary's name", () => {
-	assert.deepEqual(launch.buildArgs({ program: "/w/p" }, "/t/p", []), ["build", "-debug", "-o", "/t/p", "/w/p"]);
-	assert.deepEqual(launch.buildArgs({ program: "/w/p", mode: "test" }, "/t/p.test", ["-backend", "c"]), ["test", "-c", "-debug", "-o", "/t/p.test", "-backend", "c", "/w/p"]);
+	assert.deepEqual(launch.buildArgs({ program: "/w/p" }, "/t/p"), ["build", "-debug", "-o", "/t/p", "/w/p"]);
+	assert.deepEqual(launch.buildArgs({ program: "/w/p", mode: "test" }, "/t/p.test"), ["test", "-c", "-debug", "-o", "/t/p.test", "/w/p"]);
 	assert.equal(launch.binaryName({ program: "/w/tree-arena.snello" }, "darwin"), "tree-arena");
 	assert.equal(launch.binaryName({ program: "/w/p", mode: "test" }, "win32"), "p.test.exe");
 });

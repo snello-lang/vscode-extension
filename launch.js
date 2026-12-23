@@ -34,17 +34,17 @@ function resolved(config, base) {
 // runArgs are the arguments of the snello command that runs the
 // configuration with no debugger: snello run, the program's own
 // arguments after it, or snello test, its flags before the package.
-function runArgs(config, backend) {
+function runArgs(config) {
 	const args = config.args || [];
-	return isTest(config) ? ["test", ...backend, ...args, config.program] : ["run", ...backend, config.program, ...args];
+	return isTest(config) ? ["test", ...args, config.program] : ["run", config.program, ...args];
 }
 
 // buildArgs are the arguments of the snello command that builds the
 // configuration's program, or its tests, for the debugger, at binary.
-function buildArgs(config, binary, backend) {
+function buildArgs(config, binary) {
 	return isTest(config)
-		? ["test", "-c", "-debug", "-o", binary, ...backend, config.program]
-		: ["build", "-debug", "-o", binary, ...backend, config.program];
+		? ["test", "-c", "-debug", "-o", binary, config.program]
+		: ["build", "-debug", "-o", binary, config.program];
 }
 
 // binaryName is the name of the binary buildArgs writes, for the

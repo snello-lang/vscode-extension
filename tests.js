@@ -289,7 +289,7 @@ async function runTests(request, token) {
 // does not build errs the tests queued, those the run asked for.
 function runPackage(snello, dir, flags, run, token, queued) {
 	return new Promise((resolve) => {
-		const args = ["test", "-json", ...command.backendArgs(), ...flags, dir];
+		const args = ["test", "-json", ...flags, dir];
 		const child = processes.spawn(snello, args, { cwd: dir, stdio: ["ignore", "pipe", "pipe"] }); // no input: a test that reads it reads its end
 		const stops = [token.onCancellationRequested(() => processes.stop(child))];
 		if (run.token) {

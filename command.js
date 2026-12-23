@@ -14,7 +14,6 @@ const vscode = require("vscode");
 
 const section = "snello";
 const serverPathSetting = "serverPath";
-const backendSetting = "backend";
 const languageId = "snello"; // the language of .snello files
 const debugType = "snello"; // the launch configurations' type
 const command = process.platform === "win32" ? "snello.exe" : "snello";
@@ -71,12 +70,4 @@ function isExecutable(name) {
 	}
 }
 
-// backendArgs is the -backend flag a run, a test or a build is given:
-// the configuration's backend, or the setting snello.backend's, or none
-// for the command's own default.
-function backendArgs(config) {
-	const backend = (config && config.backend) || vscode.workspace.getConfiguration(section).get(backendSetting, "");
-	return backend ? ["-backend", backend] : [];
-}
-
-module.exports = { section, serverPathSetting, languageId, debugType, setting, executable, onPath, isExecutable, backendArgs };
+module.exports = { section, serverPathSetting, languageId, debugType, setting, executable, onPath, isExecutable };
