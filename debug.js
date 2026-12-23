@@ -81,7 +81,7 @@ async function createDebugAdapterDescriptor(session) {
 	const binary = path.join(dir, launch.binaryName(config, process.platform));
 	const name = path.basename(config.program);
 	const built = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: `Building ${name} for the debugger` }, () =>
-		runCommand(snello, launch.buildArgs(config, binary, command.backendArgs(config)), dir),
+		runCommand(snello, launch.buildArgs(config, binary), dir),
 	);
 	if (built.code !== 0) {
 		removeBuild(dir);

@@ -40,8 +40,7 @@
       "description": "In Restricted Mode the folder cannot choose the snello command or the debugger, and no program or test is run.",
       "restrictedConfigurations": [
         "snello.serverPath",
-        "snello.debugAdapterPath",
-        "snello.backend"
+        "snello.debugAdapterPath"
       ]
     }
   },
@@ -177,16 +176,6 @@
           "scope": "machine-overridable",
           "markdownDescription": "The absolute path of the debug adapter a program is debugged through: `lldb-dap`, or `gdb`, version 14 or later, whose adapter is `gdb -i dap`. Empty, `lldb-dap` on macOS and Windows, found through `xcrun` or the `PATH`, and `gdb` on Linux."
         },
-        "snello.backend": {
-          "type": "string",
-          "enum": [
-            "",
-            "llvm",
-            "c"
-          ],
-          "default": "",
-          "markdownDescription": "The backend programs and tests are built through, `llvm` or `c`; empty, the `snello` command's default. A launch configuration's `backend` overrides it."
-        },
         "snello.codeLens.references": {
           "type": "boolean",
           "default": true,
@@ -265,14 +254,6 @@
               "cwd": {
                 "type": "string",
                 "description": "The directory the program runs in; the program's own when not given."
-              },
-              "backend": {
-                "type": "string",
-                "enum": [
-                  "llvm",
-                  "c"
-                ],
-                "description": "The backend the program is built through; the setting snello.backend's when not given."
               },
               "mode": {
                 "type": "string",

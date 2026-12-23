@@ -182,8 +182,8 @@ async function runOpenProgram() {
 }
 
 // runProgram runs what config names in the integrated terminal: the
-// program, with its arguments, environment, working directory and
-// backend, or for a configuration of tests the package's tests.
+// program, with its arguments, environment and working directory, or
+// for a configuration of tests the package's tests.
 async function runProgram(config) {
 	if (!trust.allowed()) {
 		return;
@@ -196,7 +196,7 @@ async function runProgram(config) {
 	}
 
 	const resolved = launch.resolved(config, baseOf(vscode.workspace.getWorkspaceFolder(vscode.Uri.file(config.program))) || path.dirname(config.program));
-	const execution = new vscode.ProcessExecution(snello, launch.runArgs(resolved, command.backendArgs(resolved)), { cwd: resolved.cwd, env: resolved.env });
+	const execution = new vscode.ProcessExecution(snello, launch.runArgs(resolved), { cwd: resolved.cwd, env: resolved.env });
 	const task = new vscode.Task({ type: taskSource, program: resolved.program }, vscode.TaskScope.Workspace, config.name || `Run ${path.basename(resolved.program)}`, taskSource, execution);
 	task.presentationOptions = { reveal: vscode.TaskRevealKind.Always, focus: true, panel: vscode.TaskPanelKind.Dedicated, clear: true };
 	await vscode.tasks.executeTask(task);

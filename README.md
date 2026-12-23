@@ -24,7 +24,7 @@
 | **Go to implementations** | From a trait to the types that implement it, and from its method to theirs. It needs Snello 0.1.0-rc.1 or later. |
 | **Outline and symbols** | A file's declarations as a tree, and every declaration of the module found by a few of its letters. |
 | **Tests** | The Testing view lists every package's tests, benchmarks and examples, as the language server finds them, and a run button sits beside each one. Run a test, a file, a package or everything; a subtest shows under its test as it runs. A failed check is shown at its line, and when it compared two values, as `expect.Equal` does, as a diff of what it got and what it wanted. A continuous run runs a package's tests again each time one of its files is saved. |
-| **Run** | **Run** and **Debug** above every `func main`, **Snello: Run Program**, and the Run button of the editor's title bar run the program in the integrated terminal, where it reads your input and <kbd>Ctrl</kbd>+<kbd>C</kbd> stops it. A `snello` launch configuration sets its arguments, environment, directory and backend for <kbd>F5</kbd> and **Run Without Debugging**. |
+| **Run** | **Run** and **Debug** above every `func main`, **Snello: Run Program**, and the Run button of the editor's title bar run the program in the integrated terminal, where it reads your input and <kbd>Ctrl</kbd>+<kbd>C</kbd> stops it. A `snello` launch configuration sets its arguments, environment and directory for <kbd>F5</kbd> and **Run Without Debugging**. |
 | **Debug** | Breakpoints in `.snello` files, stepping, the call stack and the variables, which show as the program writes them, for a program or for one test through the Testing view's Debug button. Each session builds the program for the debugger, so Restart runs the code as it now is. The extension starts `lldb-dap` on macOS and gdb 14 or later on Linux, both tested; on Windows it starts `lldb-dap` from LLVM, which is not tested yet, and `snello debug`, which runs `cdb`, is the tested way to debug there. |
 | **Formatting** | **Format Document** and every save lay the file out as `snello fmt` does, through the language server: tabs, operators spaced by their precedence, fields and comments in columns, and the imports grouped as standard, the module's own and required. Only the lines that change are edited, and a file that does not parse is left as it is. Snello's formatter is the default for Snello files, so VS Code never asks which to use. It needs a `snello` with `fmt`; an older one formats nothing. |
 | **Completion** | After a dot, the members of what is before it; on a name, every name visible there; in an import, the packages. |
@@ -82,7 +82,6 @@ Each release lists `SHA256SUMS` beside it, and `gh attestation verify snello.vsi
 | Setting | What it does |
 |---|---|
 | `snello.serverPath` | The absolute path of the `snello` command the server runs as, `snello lsp`, and that runs, tests and builds; empty, the first `snello` on the `PATH` |
-| `snello.backend` | The backend programs and tests are built through, `llvm` or `c`; empty, the command's default |
 | `snello.debugAdapterPath` | The debug adapter a program is debugged through, `lldb-dap` or `gdb`; empty, `lldb-dap` on macOS and Windows, found through `xcrun` or the `PATH`, and `gdb` on Linux |
 | `snello.codeLens.references` | Whether each declaration shows how many names refer to it; on |
 | `snello.codeLens.implementations` | Whether each trait and its methods show how many implement them; on |
@@ -115,7 +114,7 @@ The extension needs VS Code 1.91 or later. Run `npm ci` once, then open this fol
 | `package.json` | The `snello` language and the `.snello` extension, its defaults, Snello's formatter on save and tabs, the `snello.mod` and `snello.lock` languages and their file names, the grammar each uses, the settings, the `snello` debug type and its launch configuration, the command, what Restricted Mode allows, the server's colours mapped to the grammar's scopes and its two modifiers, and the one dependency, `vscode-languageclient` |
 | `extension.js` | Starts the parts below |
 | `client.js` | The client: it starts `snello lsp` the first time a Snello file opens in a window, starts it again when `snello.serverPath` changes, and stops it when the window closes; every language feature is the server's, and it asks the server for the runnables, `snello/runnables` |
-| `command.js` | Where the `snello` command is, and the backend flag a run is given |
+| `command.js` | Where the `snello` command is |
 | `lens.js` | The counts over declarations: which the settings show, and the list a click opens |
 | `counts.js` | What each count is: its setting, its command and the request that lists what it counted |
 | `tests.js` | The Testing view: the tree from the runnables, a run as `snello test -json`, the Debug and continuous profiles |
