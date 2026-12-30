@@ -13,7 +13,7 @@ const grammar = require("../syntaxes/snello.tmLanguage.json");
 
 // The traits the language declares, in the order of its compiler's list.
 const standardTraits = [
-	"Copy", "Clone", "Eq", "Ord", "Hash", "Drop", "Error",
+	"Copy", "NoCopy", "Clone", "Eq", "Ord", "Hash", "Drop", "Error",
 	"Add", "Sub", "Mul", "Div", "Rem", "Neg", "Send", "Word", "Reflect", "Opaque", "Attribute",
 	"FieldAttribute", "VariantAttribute", "TypeAttribute",
 	"Index", "IndexMut", "Lookup", "LookupMut",

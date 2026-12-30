@@ -180,7 +180,7 @@
         {
           "comment": "The standard traits; followed by ( the name is a function of the program's own, such as a func Copy",
           "name": "support.type.trait.snello",
-          "match": "(?<!\\.)\\b(Copy|Clone|Eq|Ord|Hash|Drop|Error|Add|Sub|Mul|Div|Rem|Neg|Send|Word|Reflect|Opaque|Attribute|FieldAttribute|VariantAttribute|TypeAttribute|Index|IndexMut|Lookup|LookupMut)\\b(?!\\s*\\()"
+          "match": "(?<!\\.)\\b(Copy|NoCopy|Clone|Eq|Ord|Hash|Drop|Error|Add|Sub|Mul|Div|Rem|Neg|Send|Word|Reflect|Opaque|Attribute|FieldAttribute|VariantAttribute|TypeAttribute|Index|IndexMut|Lookup|LookupMut)\\b(?!\\s*\\()"
         },
         {
           "name": "support.function.builtin.snello",
